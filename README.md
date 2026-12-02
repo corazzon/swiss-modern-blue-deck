@@ -33,12 +33,49 @@ swiss-modern-blue-deck/
 |------|------|
 | Claude Code | 스킬을 로드해 실행하는 환경. |
 | Node.js 18+ | pptxgenjs 실행용. 덱 빌드 폴더에서 `npm install pptxgenjs`. |
-| 폰트 | **G마켓 산스 Bold**, **나눔고딕**. pptx를 *여는* PC에 설치되어 있어야 의도한 모양으로 렌더됩니다(미설치 시 대체 폰트로 표시). |
+| 폰트 | **G마켓 산스 Bold**, **나눔고딕**, **Consolas**. pptx를 *여는* PC에 설치되어 있어야 의도한 모양으로 렌더됩니다. 다운로드·설치는 아래 [폰트](#폰트) 참고. |
 | (선택) Python + PyMuPDF | 논문 PDF에서 Figure 추출 시. `pip install pymupdf`. |
 | (선택) LibreOffice | PDF 변환으로 시각 QA 할 때. |
 
-> 폰트는 디자인 규격상 **시스템 설치명 그대로**(`G마켓 산스 Bold`, `나눔고딕`) 지정합니다.
-> 영문 표기(`GmarketSans Bold` 등)는 매칭에 실패하므로 쓰지 않습니다.
+## 폰트
+
+이 스킬이 만드는 덱은 세 가지 폰트를 씁니다. **pptx를 여는(발표하는) PC에 설치**되어 있어야
+의도한 모양으로 렌더되며, 없으면 시스템 대체 폰트로 표시됩니다.
+
+| 폰트 | 용도 | 라이선스 | 비고 |
+|------|------|----------|------|
+| **G마켓 산스 Bold** | 제목·섹션 번호·카드 제목·통계 숫자 | SIL Open Font License (무료, 상업 사용 가능) | Light/Medium/Bold 중 **Bold** 사용 |
+| **나눔고딕** | 본문·불릿 | SIL Open Font License (무료, 상업 사용 가능) | 네이버 배포 |
+| **Consolas** | 킥커·캡션·수식·URL(고정폭) | Microsoft 독점(번들) | Windows·MS Office에 기본 포함, 별도 무료 배포 없음 |
+
+> 코드에서는 디자인 규격상 **시스템 설치명 그대로** 지정합니다: `G마켓 산스 Bold`, `나눔고딕`, `Consolas`.
+> 영문 표기(`GmarketSans Bold`, `NanumGothic`)는 매칭에 실패하므로 쓰지 않습니다.
+
+### 다운로드
+
+- **G마켓 산스** — 지마켓 공식 배포 페이지: https://corp.gmarket.com/fonts/
+  ("TTF 다운받기 / OTF 다운받기"로 zip 제공 · Light·Medium·Bold 포함)
+- **나눔고딕** — 네이버 나눔글꼴: https://hangeul.naver.com/font
+  · 또는 Google Fonts: https://fonts.google.com/specimen/Nanum+Gothic
+- **Consolas** — Microsoft 전용 폰트라 별도 다운로드가 없습니다. Windows에는 기본 설치돼 있고,
+  macOS는 **Microsoft Office**를 설치하면 함께 들어옵니다. 없으면 다른 고정폭 폰트로 대체됩니다.
+
+### 설치
+
+**macOS**
+
+1. 내려받은 zip의 압축을 풉니다.
+2. `.otf`/`.ttf` 파일을 모두 선택해 더블클릭 → **서체 설치**(서체 관리자). 또는 서체 관리자에서 `+`로 추가.
+3. G마켓 산스는 **Bold** 굵기 파일이 설치됐는지 확인합니다.
+
+**Windows**
+
+1. zip 압축을 풉니다.
+2. `.otf`/`.ttf` 파일을 선택 → 우클릭 → **설치**(또는 "모든 사용자용으로 설치").
+
+설치 후 PowerPoint·키노트를 재시작하면 글꼴 목록에 `G마켓 산스 Bold`, `나눔고딕`이 나타납니다.
+
+> 라이선스 문구는 변경될 수 있으니, 상업적 사용 전에는 각 폰트의 공식 배포처에서 최신 약관을 확인하세요.
 
 ## 설치
 
