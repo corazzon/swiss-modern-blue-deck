@@ -1,0 +1,12 @@
+# Node
+node_modules/
+package-lock.json
+
+# 빌드 산출물 (스킬 저장소에는 포함하지 않음)
+*.pptx
+*.pdf
+icons/
+build.js
+
+# OS
+.DS_Store
