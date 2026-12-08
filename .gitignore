@@ -5,8 +5,12 @@ package-lock.json
 # 빌드 산출물 (스킬 저장소에는 포함하지 않음)
 *.pptx
 *.pdf
-icons/
-build.js
+/icons/
+/build.js
+examples/icons/
+examples/deck.pptx
+examples/deck.pdf
+examples/slide-*.png
 
 # OS
 .DS_Store

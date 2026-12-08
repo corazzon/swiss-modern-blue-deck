@@ -1,5 +1,9 @@
 # Swiss Modern Blue Deck
 
+![Swiss Modern Blue 예시 슬라이드 9종 미리보기 — 표지·목차·섹션 간지·카드·수식·비교표·통계·타임라인·참고문헌](assets/preview-3x3.png)
+
+> 예시 덱 9슬라이드(오토인코더 표현 학습 리뷰)로 본 디자인 미리보기. 재현 스크립트는 [`examples/`](examples/)에 있습니다.
+
 스위스 모던(인터내셔널 타이포그래피) 스타일에 **코발트 블루(`#0047AB`)** 액센트를 적용한
 PPTX 발표 덱을 [pptxgenjs](https://gitbrent.github.io/PptxGenJS/)로 생성하는 **Claude Code 스킬**입니다.
 논문·기술 리뷰, 리서치 요약, 기업 보고, 강의 실습 덱에 맞춰 도판 인용·출처 링크·플랫 아이콘·발표 대본 컨벤션을 표준화합니다.
