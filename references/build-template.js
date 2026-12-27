@@ -15,7 +15,7 @@ const BF = "나눔고딕";         // 본문
 const MF = "Consolas";        // 모노: 킥커·캡션·수식·URL
 const H = 7.5, ML = 0.75, MR = 12.63;
 
-const FOOTER = "deck topic — subtitle in lowercase"; // 덱 주제로 교체
+const FOOTER = "deck topic — subtitle in lowercase"; // 덱 주제로 교체 (날짜·문서 확인일 금지)
 const NOTES = [
   // 슬라이드 순서대로 발표 대본(한국어 6~8문장, 합니다체). base()가 자동 첨부.
   "슬라이드 1 대본 …",
@@ -77,6 +77,16 @@ function sectionCover(num, titleTxt, subTxt, engTxt) {
   s.addText(titleTxt, { x: ML, y: 3.95, w: 11.5, h: 1.0, fontFace: TF, fontSize: 38, bold: true, color: "FFFFFF", margin: 0 });
   s.addText(engTxt.toLowerCase(), { x: ML, y: 5.05, w: 11, h: 0.35, fontFace: MF, fontSize: 12, color: INV, charSpacing: 3, margin: 0 });
   s.addText(subTxt, { x: ML, y: 5.55, w: 9.5, h: 0.9, fontFace: BF, fontSize: 14, color: INV, margin: 0 });
+  return s;
+}
+
+/** 마무리 장표 — 간지 디자인, 큰 번호 없음. "감사합니다"는 간지 제목과 같은 38pt(더 키우지 않음) */
+function closingCover(deckTitle, titleTxt = "감사합니다", engTxt = "thank you · q&a") {
+  const s = base(pres.addSlide(), { noFooter: true, inverted: true });
+  s.addShape("line", { x: ML, y: 3.65, w: 4.2, h: 0, line: { color: "FFFFFF", width: 2 } });
+  s.addText(titleTxt, { x: ML, y: 3.95, w: 11.5, h: 1.0, fontFace: TF, fontSize: 38, bold: true, color: "FFFFFF", margin: 0 });
+  s.addText(engTxt.toLowerCase(), { x: ML, y: 5.05, w: 11, h: 0.35, fontFace: MF, fontSize: 12, color: INV, charSpacing: 3, margin: 0 });
+  s.addText(deckTitle, { x: ML, y: 5.55, w: 10.2, h: 0.9, fontFace: BF, fontSize: 14, color: INV, margin: 0, valign: "top" });
   return s;
 }
 
@@ -194,5 +204,8 @@ sectionCover("01", "장 제목", "이 장에서 다루는 내용을 한두 문�
   });
   s.addText(arr, { x: ML, y: 2.15, w: 5.85, h: 4.5, margin: 0, valign: "top" });
 }
+
+/* 7. 마무리 — 덱의 맨 마지막 장. 참고문헌 바로 뒤에 둔다 */
+closingCover("덱 제목");
 
 pres.writeFile({ fileName: "deck.pptx" }).then(() => console.log("done, slides:", pageNo));
