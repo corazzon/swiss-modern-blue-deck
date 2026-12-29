@@ -1,6 +1,6 @@
 ---
 name: "swiss-modern-blue-deck"
-description: "스위스 모던(인터내셔널 타이포그래피) 스타일에 코발트 블루 액센트를 적용한 PPTX 발표 덱을 제작할 때 사용하세요. 본문은 순백 배경 + 좌측 파란 수직 바, 표지와 섹션 간지는 코발트 블루 전면(풀 블리드) 배경에 반전(흰색) 타이포그래피를 씁니다. 표지에는 연도·월 등 날짜를 표기하지 않고, 모든 제목은 명사형으로 끝맺으며, 화면 문장은 꾸밈말(AI Slop) 없이 짧고 직관적인 단어로 한국어 윤문합니다. G마켓 산스 Bold 제목, 나눔고딕 본문, Consolas 모노 캡션, 그리드 정렬, 코발트 블루 모노라인 플랫 아이콘, 논문·자료 원문으로 연결되는 클릭 가능한 하이퍼링크, 슬라이드당 약 2분 분량의 발표 대본(슬라이드 노트)이 특징입니다. 덱의 맨 마지막 장은 간지 디자인의 감사합니다 장표로 닫고, 흐름·만들 결과 같은 AI Slop 단어를 쓰지 않습니다. \"스위스 모던\", \"스위스 블루\", \"논문 리뷰 덱\", \"출처 링크 포함 슬라이드\", \"발표 대본 포함 스위스 스타일\", \"플랫 아이콘 슬라이드\"를 요청하면 이 스킬을 사용하세요. 논문·기술 리뷰, 리서치 요약, 기업 보고, 강의 실습 덱에 특히 적합합니다."
+description: "스위스 모던(인터내셔널 타이포그래피) 스타일에 코발트 블루 액센트를 적용한 PPTX 발표 덱을 제작할 때 사용하세요. 본문은 순백 배경 + 좌측 파란 수직 바, 표지와 섹션 간지는 코발트 블루 전면(풀 블리드) 배경에 반전(흰색) 타이포그래피를 씁니다. 표지에는 연도·월 등 날짜를 표기하지 않고, 모든 제목은 명사형으로 끝맺으며, 화면 문장은 꾸밈말(AI Slop) 없이 짧고 직관적인 단어로 한국어 윤문합니다. 폰트는 페이퍼로지(Paperlogy) 한 가족만 쓰고 제목·소제목·본문·캡션 역할에 맞는 굵기를 고릅니다(표지 8 ExtraBold, 제목 7 Bold, 소제목 6 SemiBold, 캡션 5 Medium, 본문 4 Regular). 그리드 정렬, 코발트 블루 모노라인 플랫 아이콘, 논문·자료 원문으로 연결되는 클릭 가능한 하이퍼링크, 슬라이드당 약 2분 분량의 발표 대본(슬라이드 노트)이 특징입니다. 덱의 맨 마지막 장은 간지 디자인의 감사합니다 장표로 닫고, 흐름·만들 결과 같은 AI Slop 단어를 쓰지 않습니다. \"스위스 모던\", \"스위스 블루\", \"논문 리뷰 덱\", \"출처 링크 포함 슬라이드\", \"발표 대본 포함 스위스 스타일\", \"페이퍼로지 스위스 덱\", \"플랫 아이콘 슬라이드\"를 요청하면 이 스킬을 사용하세요. 논문·기술 리뷰, 리서치 요약, 기업 보고, 강의 실습 덱에 특히 적합합니다."
 ---
 
 
@@ -15,6 +15,7 @@ description: "스위스 모던(인터내셔널 타이포그래피) 스타일에 
    - 논문 도판 인용이 필요하면 arXiv PDF를 내려받아 PyMuPDF로 Figure 캡션 기반 추출
      (방법은 [references/style.md](references/style.md)의 "도판 추출" 절 참조).
 2. [references/style.md](references/style.md)를 읽어 팔레트·폰트·레이아웃·링크·대본 규격을 확인한다.
+   폰트는 페이퍼로지 한 가족이며, 글자의 역할에 맞는 굵기를 고른다(아래 "폰트 선택" 절).
 3. [references/build-template.js](references/build-template.js)를 복사해 시작점으로 삼는다.
    헬퍼(base, kicker, slideTitle, divider, caption, framedImage, sectionCover, bodyList,
    label, formulaBox, statCallout, icon, card, iconLabel)를 재사용하고 슬라이드 블록만 교체한다.
@@ -27,14 +28,15 @@ description: "스위스 모던(인터내셔널 타이포그래피) 스타일에 
    모든 항목에 링크를 달고, **덱의 맨 마지막 장은 간지 디자인의 "감사합니다" 장표**로 닫는다
    (참고문헌은 그 바로 앞 장. 아래 "마무리 장표" 절).
 7. QA: `validate.py` → PDF 변환 → 이미지화 → 시각 검수. 캡션-본문 겹침과 오버플로우를 고치고
-   1회 수정 후 멈춘다. (G마켓 산스·나눔고딕은 QA 환경에서 치환되므로 폰트 모양은 무시하고
-   배치·겹침만 본다. 제목 박스는 폭 여유 ~10%를 둔다.)
+   1회 수정 후 멈춘다. (QA 환경에 페이퍼로지가 없거나 LibreOffice가 굵기별 패밀리명을 찾지 못하면
+   대체 폰트로 그려진다. 이때는 폰트 모양을 무시하고 배치·겹침만 본다. 제목 박스는 폭 여유 ~10%를 둔다.)
    `validate.py`는 이 스킬에 번들되어 있지 않다 — 내장 `pptx` 스킬의
    `scripts/office/validate.py`를 쓴다. 그 스킬이 없는 환경이면 이 단계는 건너뛰고
    PDF 변환·이미지화로만 검수한다.
    **QA 시 모든 제목이 명사형으로 끝나는지 함께 점검한다**(아래 "제목 명사형 종결" 절).
    **제목에 개수 표현(`N가지`·`N단계`·`세 가지` 등)이 남았는지 함께 점검한다**(아래 "제목 숫자 표현 금지" 절).
    **화면 문장의 꾸밈말·추상어·권유형 어미도 함께 점검한다**(아래 "한국어 문장 윤문" 절의 윤문 QA).
+   **페이퍼로지 외 폰트와 `bold` 지정이 남았는지 함께 점검한다**(아래 "폰트 선택" 절의 폰트 QA).
 8. 최종본을 사용자 폴더에 저장하고 파일 경로를 알려 준다. 파일 공유·첨부 도구가 있는 환경이면 그 도구로 전달한다.
    Node.js를 실행할 수 없는 환경이면 완성된 `build.js`와 실행 명령(`npm install pptxgenjs && node build.js`)을 전달한다.
 
@@ -234,13 +236,67 @@ EOF
   표지·간지에는 그 경우에도 쓰지 않는다.
 - 덱을 만든 뒤 첫 슬라이드 텍스트에 4자리 숫자(연도 패턴)가 있는지 확인하고, 있으면 제거한다.
 
+## 폰트 선택 (필수)
+
+**폰트는 페이퍼로지(Paperlogy) 한 가족만 쓴다.** 다른 폰트를 섞지 않고, 글자의 역할(제목인지 내용인지)에 맞는
+굵기를 골라 위계를 만든다.
+
+| 역할 | 상수 | 폰트 | 쓰는 곳 |
+|------|------|------|---------|
+| 디스플레이 | `DF` | `Paperlogy 8 ExtraBold` | 표지 대제목(80pt), 간지 큰 번호(120pt) |
+| 제목 | `TF` | `Paperlogy 7 Bold` | 슬라이드 제목, 간지 제목, "감사합니다", 통계 숫자, 목차 번호 |
+| 소제목·강조 | `LF` | `Paperlogy 6 SemiBold` | 소제목(label), 카드 제목, 목차 항목, 표 헤더·첫 열, 수식·코드, 결론 한 줄, 타임라인 연도·이름 |
+| 보조 정보 | `MF` | `Paperlogy 5 Medium` | 킥커, 캡션·출처, 푸터, 순번, URL, 참고문헌 서지 |
+| 본문 | `BF` | `Paperlogy 4 Regular` | 불릿, 설명문, 표 본문, 요약 문장 |
+| 부제 | `SF` | `Paperlogy 3 Light` | 표지 영문 부제 |
+
+고르는 기준:
+
+- **제목** — 슬라이드에서 가장 먼저 읽는 한 줄은 `TF`. 표지 대제목과 간지 큰 번호처럼 80pt 이상으로 쓰는 글자는 `DF`.
+- **내용** — 문장으로 읽는 글은 `BF`. 내용 안에서 한 줄을 강조할 때는 `LF`로 바꾼다.
+- **내용을 묶는 이름** — 소제목·카드 제목·표 머리글은 `LF`.
+- **곁들이는 정보** — 킥커·출처·URL·푸터는 `MF`.
+- 같은 역할은 덱 전체에서 같은 굵기를 쓴다.
+- `Paperlogy 1 Thin`, `2 ExtraLight`, `9 Black`은 쓰지 않는다.
+
+세부 규칙:
+
+- 페이퍼로지는 **굵기마다 별도 패밀리**로 설치된다. `bold: true`를 쓰면 이미 굵은 패밀리에 가짜 굵기가
+  덧입혀지므로 쓰지 않는다. 굵기는 `fontFace`로만 정한다.
+- 폰트명은 영문 설치명 그대로 쓴다: `Paperlogy 7 Bold`. 한국어 윈도우 글꼴 목록에는 `페이퍼로지 7 Bold`로
+  보이지만 같은 폰트다. `Paperlogy`, `Paperlogy Bold`, `Paperlogy-7Bold`처럼 줄이거나 바꿔 쓰지 않는다.
+- 수식·코드도 페이퍼로지(`LF`)로 쓴다. 가변폭 폰트이므로 공백을 여러 개 넣어 열을 맞추지 않는다.
+  열 맞춤이 필요하면 표나 별도 텍스트 박스로 나눈다.
+- 이탤릭·밑줄로 강조하지 않는다. 강조는 굵기(`LF`)와 액센트 색으로만 한다(하이퍼링크 밑줄은 예외).
+
+**폰트 QA** — 덱을 만든 뒤 슬라이드 XML의 폰트명을 모아 페이퍼로지 외 폰트와 `bold` 지정이 없는지 확인한다.
+
+```bash
+python3 - <<'EOF'
+import re, zipfile
+z = zipfile.ZipFile("deck.pptx")
+fonts, bold = {}, 0
+for n in z.namelist():
+    if re.match(r"ppt/slides/slide\d+\.xml", n):
+        x = z.read(n).decode("utf-8")
+        x = re.sub(r"<a:buFont[^>]*/>", "", x)  # 불릿 기호용 폰트는 제외
+        for f in re.findall(r'typeface="([^"]+)"', x):
+            fonts[f] = fonts.get(f, 0) + 1
+        bold += len(re.findall(r'\bb="1"', x))
+for f, c in sorted(fonts.items()):
+    print("OK  " if re.fullmatch(r"Paperlogy [3-8] \w+", f) else "교체", f, c)
+print("bold 지정:", bold, "(0이어야 한다)")
+EOF
+```
+
 ## 핵심 규칙 (엄수)
 
 - **팔레트**: 본문 배경 순백 `FFFFFF`, 잉크 `111111`, 액센트 코발트 블루 `0047AB`, 보조 회색 `888888`,
   구분선 `DDDDDD`, 카드 `F5F7FA`. 반전면(표지·간지) 전용 보조색: 라이트 블루 `C9DCF5`.
   액센트는 한 가지 블루만 사용 — 다색 금지.
-- **폰트**: 제목 `G마켓 산스 Bold`(시스템 설치명 그대로, "GmarketSans Bold" 아님),
-  본문 `나눔고딕`, 모노(캡션·수식·숫자·URL) `Consolas`.
+- **폰트**: 페이퍼로지 한 가족만 쓴다. 표지 대제목·간지 번호 `Paperlogy 8 ExtraBold`, 제목 `Paperlogy 7 Bold`,
+  소제목·카드 제목·수식 `Paperlogy 6 SemiBold`, 킥커·캡션·URL `Paperlogy 5 Medium`, 본문 `Paperlogy 4 Regular`,
+  표지 영문 부제 `Paperlogy 3 Light`. `bold: true`는 쓰지 않는다(위 "폰트 선택" 절).
 - **제목은 명사형으로 종결**한다(위 "제목 명사형 종결" 절).
 - **제목에 개수 표현을 쓰지 않는다**(위 "제목 숫자 표현 금지" 절).
 - **화면 문장은 꾸밈말 없이 짧고 직관적으로** 쓴다(위 "한국어 문장 윤문" 절).
@@ -251,22 +307,22 @@ EOF
 - **덱의 맨 마지막 장은 간지 디자인의 "감사합니다" 장표**로 닫는다. 글자는 간지 제목과 같은 38pt로 하고
   더 키우지 않는다(아래 "마무리 장표" 절).
 - **시그니처 요소**(본문 슬라이드 반복): 좌측 가장자리 파란 수직 바(폭 0.09"),
-  소문자 모노 킥커(레터스페이싱 +3), 제목 아래 1px 회색 수평 구분선.
+  소문자 킥커(`MF`, 레터스페이싱 +3), 제목 아래 1px 회색 수평 구분선.
 - **표지(첫 슬라이드)와 섹션 간지는 반드시 반전면**: 슬라이드 전면을 코발트 블루 `0047AB`로
   **풀 블리드**로 덮고(좌측 수직 바 없음 — 흰 띠·빈 여백이 남으면 안 된다), 텍스트·라인은
   흰색/라이트 블루로 반전한다. 흰 배경 표지·간지 금지. (아래 "반전면(표지·간지)" 절 참조.)
 - **금지**: 표지의 연도·월 표기, 서술형 제목, 제목의 개수 표현, 페이지 번호, 장식용 원형·도형 모티프(의미 전달용
-  플랫 아이콘은 예외), 제목 밑줄, 둥근 모서리, 그림자, 다색 액센트, `#` 접두사 hex, 8자리 hex,
-  옵션 객체 재사용.
+  플랫 아이콘은 예외), 제목 밑줄, 둥근 모서리, 그림자, 다색 액센트, 페이퍼로지 외 폰트, `bold: true`,
+  `#` 접두사 hex, 8자리 hex, 옵션 객체 재사용.
 - **참고문헌/참고 자료 제목에 안내 문구를 붙이지 않는다.** "— 클릭 시 원문 이동",
   "— 클릭 시 원문으로 이동" 같은 꼬리 문구 금지. 제목은 "참고문헌" 또는 "참고 자료"만 쓴다.
   (하이퍼링크는 그대로 걸되, 클릭 안내를 텍스트로 쓰지 않는다.)
 - 텍스트 좌측 정렬 엄수(제목 포함). 모든 요소를 그리드에 정렬.
 - **링크는 "원문"·"바로가기" 같은 라벨 대신 URL 주소를 그대로 표기**하고 하이퍼링크를 건다.
-  (Consolas, 파란색 — 반전면에서는 라이트 블루, 캡션은 8.5pt / 목록은 7.5~9pt)
-- 도판은 1px 회색 테두리 프레임. 외부 자료 도판만 하단 모노 캡션(출처: 저자 (연도), arXiv:ID, Fig. N)
+  (`Paperlogy 5 Medium`, 파란색 — 반전면에서는 라이트 블루, 캡션은 8.5pt / 목록은 7.5~9pt)
+- 도판은 1px 회색 테두리 프레임. 외부 자료 도판만 하단 캡션(`MF`, 출처: 저자 (연도), arXiv:ID, Fig. N)
   + 다음 줄에 URL. 직접 만든 도해에는 설명 캡션을 달지 않는다.
-- 수식·코드는 연회색(`F5F7FA`) 박스 안 Consolas Bold로.
+- 수식·코드는 연회색(`F5F7FA`) 박스 안 `Paperlogy 6 SemiBold`로. 공백으로 열을 맞추지 않는다.
 - 텍스트만 있는 슬라이드 금지 — 도판, 표, 수식 박스, 통계 콜아웃, 인포그래픽 막대,
   플랫 아이콘 카드 중 하나 이상.
 
@@ -307,24 +363,24 @@ function base(s, opts = {}) {
 ```js
 function sectionCover(num, titleTxt, subTxt, engTxt) {
   const s = base(pres.addSlide(), { noFooter: true, inverted: true });
-  s.addText(num, { x: ML, y: 1.1, w: 5, h: 2.2, fontFace: TF, fontSize: 120, bold: true, color: "FFFFFF", margin: 0 });
+  s.addText(num, { x: ML, y: 1.1, w: 5, h: 2.2, fontFace: DF, fontSize: 120, color: "FFFFFF", margin: 0 });
   s.addShape("line", { x: ML, y: 3.65, w: 4.2, h: 0, line: { color: "FFFFFF", width: 2 } });
-  s.addText(titleTxt, { x: ML, y: 3.95, w: 11.5, h: 1.0, fontFace: TF, fontSize: 38, bold: true, color: "FFFFFF", margin: 0 });
+  s.addText(titleTxt, { x: ML, y: 3.95, w: 11.5, h: 1.0, fontFace: TF, fontSize: 38, color: "FFFFFF", margin: 0 });
   s.addText(engTxt.toLowerCase(), { x: ML, y: 5.05, w: 11, h: 0.35, fontFace: MF, fontSize: 12, color: "C9DCF5", charSpacing: 3, margin: 0 });
   s.addText(subTxt, { x: ML, y: 5.55, w: 9.5, h: 0.9, fontFace: BF, fontSize: 14, color: "C9DCF5", margin: 0 });
   return s;
 }
 ```
 
-**타이틀(표지) 슬라이드 — 반전형 레이아웃 (날짜 없음, 명사형 제목)**
+**타이틀(표지) 슬라이드 — 반전형 레이아웃 (날짜 없음, 명사형 제목, 대제목 `DF` · 영문 부제 `SF`)**
 
 ```js
 {
   const s = base(pres.addSlide(), { noFooter: true, inverted: true });
   // 킥커: 주제 · 분류 · 맥락 — 연도·월을 넣지 않는다
   s.addText("topic · category · context", { x: ML, y: 0.85, w: 10, h: 0.35, fontFace: MF, fontSize: 12, color: "C9DCF5", charSpacing: 3, margin: 0 });
-  s.addText("한글 대제목", { x: ML, y: 1.55, w: 12.2, h: 1.7, fontFace: TF, fontSize: 80, bold: true, color: "FFFFFF", margin: 0 });
-  s.addText("English Subtitle", { x: ML, y: 3.3, w: 11.9, h: 0.9, fontFace: TF, fontSize: 38, bold: true, color: "C9DCF5", margin: 0 });
+  s.addText("한글 대제목", { x: ML, y: 1.55, w: 12.2, h: 1.7, fontFace: DF, fontSize: 80, color: "FFFFFF", margin: 0 });
+  s.addText("English Subtitle", { x: ML, y: 3.3, w: 11.9, h: 0.9, fontFace: SF, fontSize: 38, color: "C9DCF5", margin: 0 });
   s.addShape("line", { x: ML, y: 4.55, w: MR - ML, h: 0, line: { color: "FFFFFF", width: 1 } });
   s.addText("한 줄 요약 — 이 덱이 다루는 내용", { x: ML, y: 4.8, w: 10.5, h: 0.45, fontFace: BF, fontSize: 17, color: "FFFFFF", margin: 0 });
   // 키워드 라인도 연도 나열 금지
@@ -342,7 +398,7 @@ function sectionCover(num, titleTxt, subTxt, engTxt) {
 - 배경은 `0047AB` 풀 블리드, 푸터·수직 바·아이콘 없음(반전면 공통 규격).
 - 간지의 초대형 번호(120pt)는 넣지 않는다.
 - **"감사합니다"는 간지 제목과 같은 38pt**로 쓴다. 표지 대제목(80pt)처럼 키우지 않는다.
-- 구성: 2px 흰색 수평선 → "감사합니다"(38pt 흰색) → 모노 영문 킥커(`thank you · q&a`, 라이트 블루)
+- 구성: 2px 흰색 수평선 → "감사합니다"(38pt 흰색) → 영문 킥커(`thank you · q&a`, 라이트 블루)
   → 덱 제목 한 줄(라이트 블루 14pt). 느낌표·이모지·꾸밈 문구를 붙이지 않는다.
 - 발표 대본은 핵심 요약 → 감사 인사 → Q&A 유도 순으로 쓴다.
 
@@ -351,7 +407,7 @@ function sectionCover(num, titleTxt, subTxt, engTxt) {
 function closingCover(deckTitle, titleTxt = "감사합니다", engTxt = "thank you · q&a") {
   const s = base(pres.addSlide(), { noFooter: true, inverted: true });
   s.addShape("line", { x: ML, y: 3.65, w: 4.2, h: 0, line: { color: "FFFFFF", width: 2 } });
-  s.addText(titleTxt, { x: ML, y: 3.95, w: 11.5, h: 1.0, fontFace: TF, fontSize: 38, bold: true, color: "FFFFFF", margin: 0 });
+  s.addText(titleTxt, { x: ML, y: 3.95, w: 11.5, h: 1.0, fontFace: TF, fontSize: 38, color: "FFFFFF", margin: 0 });
   s.addText(engTxt.toLowerCase(), { x: ML, y: 5.05, w: 11, h: 0.35, fontFace: MF, fontSize: 12, color: "C9DCF5", charSpacing: 3, margin: 0 });
   s.addText(deckTitle, { x: ML, y: 5.55, w: 10.2, h: 0.9, fontFace: BF, fontSize: 14, color: "C9DCF5", margin: 0, valign: "top" });
   return s;
@@ -425,19 +481,19 @@ function icon(s, name, x, y, size) {
   s.addImage({ path: "icons/" + name + ".png", x, y, w: sz, h: sz });
 }
 
-/** 카드: 모노 번호 + 우상단 아이콘 + 제목(명사형) + 설명 */
+/** 카드: 순번 + 우상단 아이콘 + 제목(명사형) + 설명 */
 function card(s, num, titleTxt, descTxt, x, y, w, h, iconName) {
   s.addShape("rect", { x, y, w, h, fill: { color: SOFT }, line: { color: LINE, width: 1 } });
   s.addText(num, { x: x + 0.18, y: y + 0.14, w: 1, h: 0.28, fontFace: MF, fontSize: 10.5, color: ACC, charSpacing: 2, margin: 0 });
   if (iconName) icon(s, iconName, x + w - 0.52, y + 0.16, 0.32);
-  s.addText(titleTxt, { x: x + 0.18, y: y + 0.44, w: w - 0.36, h: 0.34, fontFace: TF, fontSize: 14, bold: true, color: INK, margin: 0 });
+  s.addText(titleTxt, { x: x + 0.18, y: y + 0.44, w: w - 0.36, h: 0.34, fontFace: LF, fontSize: 14, color: INK, margin: 0 });
   s.addText(descTxt, { x: x + 0.18, y: y + 0.8, w: w - 0.36, h: h - 0.95, fontFace: BF, fontSize: 10.5, color: GRAY, margin: 0, valign: "top" });
 }
 
 /** 아이콘 + 라벨 (라벨 좌측 아이콘) */
 function iconLabel(s, iconName, txt, x, y, w, opts = {}) {
   icon(s, iconName, x, y + 0.01, 0.32);
-  s.addText(txt, { x: x + 0.45, y: y, w: w - 0.45, h: 0.38, fontFace: TF, fontSize: opts.size || 15, bold: true, color: opts.color || INK, margin: 0 });
+  s.addText(txt, { x: x + 0.45, y: y, w: w - 0.45, h: 0.38, fontFace: LF, fontSize: opts.size || 15, color: opts.color || INK, margin: 0 });
 }
 ```
 
@@ -453,7 +509,7 @@ function iconLabel(s, iconName, txt, x, y, w, opts = {}) {
 ## pptxgenjs 주의사항
 
 pptx 스킬(문서 생성)의 gotcha를 그대로 따른다. 특히: `pres.layout = "LAYOUT_WIDE"`(13.33×7.5)를
-슬라이드 추가 전에 설정, hex에 `#` 금지, `bullet: { code: "2013" }`로 대시 불릿, 각 항목
+슬라이드 추가 전에 설정, hex에 `#` 금지, `bold: true` 금지(굵기는 `fontFace`의 페이퍼로지 굵기로 지정), `bullet: { code: "2013" }`로 대시 불릿, 각 항목
 `breakLine: true` + `paraSpaceAfter`, 하이퍼링크는 텍스트 런의 `hyperlink: { url, tooltip }`,
 텍스트 박스 `margin: 0`, 완료 후 `validate.py` 실행.
 

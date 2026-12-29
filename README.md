@@ -26,7 +26,8 @@ PPTX 발표 덱을 [pptxgenjs](https://gitbrent.github.io/PptxGenJS/)로 생성�
 ## 특징
 
 - **반전면 표지·간지** — 표지와 섹션 간지는 코발트 블루 풀 블리드 배경 + 흰색 반전 타이포그래피.
-- **시그니처 본문** — 순백 배경, 좌측 파란 수직 바, 소문자 모노 킥커, 제목 아래 얇은 구분선.
+- **시그니처 본문** — 순백 배경, 좌측 파란 수직 바, 소문자 킥커, 제목 아래 얇은 구분선.
+- **페이퍼로지 단일 폰트** — 폰트는 페이퍼로지(Paperlogy) 한 가족만 쓰고, 제목·소제목·본문·캡션 역할에 맞는 굵기를 골라 위계 구성.
 - **한국어 윤문 규칙** — 제목 명사형 종결, 개수 표현 금지, 꾸밈말(AI Slop) 제거, `흐름`·`만들 결과` 같은 단어 대신 `과정`·`예상 결과` 사용.
 - **마무리 장표** — 덱의 맨 마지막 장은 간지 디자인의 "감사합니다"(38pt, 큰 번호 없음).
 - **날짜 없는 푸터** — 푸터에는 덱 주제만 쓰고 날짜·문서 확인일을 넣지 않음.
@@ -56,7 +57,7 @@ swiss-modern-blue-deck/
 |------|------|
 | AI 에이전트 | `SKILL.md` 형식 스킬을 읽는 도구. Claude Code, Gemini CLI, Codex, ChatGPT, Gemini 앱 등. |
 | Node.js 18+ | pptxgenjs 실행용. 덱 빌드 폴더에서 `npm install pptxgenjs`. |
-| 폰트 | **G마켓 산스 Bold**, **나눔고딕**, **Consolas**. pptx를 *여는* PC에 설치되어 있어야 의도한 모양으로 렌더됩니다. 다운로드·설치는 아래 [폰트](#폰트) 참고. |
+| 폰트 | **페이퍼로지(Paperlogy)**. pptx를 *여는* PC에 설치되어 있어야 의도한 모양으로 렌더됩니다. 다운로드·설치는 아래 [폰트](#폰트) 참고. |
 | (선택) Python + cairosvg | 플랫 아이콘 PNG 생성 시. `pip install cairosvg`. |
 | (선택) Python + PyMuPDF | 논문 PDF에서 Figure 추출 시. `pip install pymupdf`. |
 | (선택) LibreOffice | PDF 변환으로 시각 QA 할 때. |
@@ -69,43 +70,44 @@ swiss-modern-blue-deck/
 
 ## 폰트
 
-이 스킬이 만드는 덱은 세 가지 폰트를 씁니다. **pptx를 여는(발표하는) PC에 설치**되어 있어야
-의도한 모양으로 렌더되며, 없으면 시스템 대체 폰트로 표시됩니다.
+이 스킬이 만드는 덱은 **페이퍼로지(Paperlogy) 한 가족**만 씁니다. 다른 폰트를 섞지 않고,
+글자의 역할(제목인지 내용인지)에 맞는 굵기를 골라 위계를 만듭니다.
 
-| 폰트 | 용도 | 라이선스 | 비고 |
-|------|------|----------|------|
-| **G마켓 산스 Bold** | 제목·섹션 번호·카드 제목·통계 숫자 | SIL Open Font License (무료, 상업 사용 가능) | Light/Medium/Bold 중 **Bold** 사용 |
-| **나눔고딕** | 본문·불릿 | SIL Open Font License (무료, 상업 사용 가능) | 네이버 배포 |
-| **Consolas** | 킥커·캡션·수식·URL(고정폭) | Microsoft 독점(번들) | Windows·MS Office에 기본 포함, 별도 무료 배포 없음 |
+| 역할 | 폰트 | 쓰는 곳 |
+|------|------|---------|
+| 디스플레이 | `Paperlogy 8 ExtraBold` | 표지 대제목, 간지 큰 번호 |
+| 제목 | `Paperlogy 7 Bold` | 슬라이드 제목, 간지 제목, 통계 숫자 |
+| 소제목·강조 | `Paperlogy 6 SemiBold` | 소제목, 카드 제목, 표 헤더, 수식·코드, 결론 한 줄 |
+| 보조 정보 | `Paperlogy 5 Medium` | 킥커, 캡션·출처, 푸터, 순번, URL |
+| 본문 | `Paperlogy 4 Regular` | 불릿, 설명문, 표 본문 |
+| 부제 | `Paperlogy 3 Light` | 표지 영문 부제 |
 
-> 코드에서는 디자인 규격상 **시스템 설치명 그대로** 지정합니다: `G마켓 산스 Bold`, `나눔고딕`, `Consolas`.
-> 영문 표기(`GmarketSans Bold`, `NanumGothic`)는 매칭에 실패하므로 쓰지 않습니다.
+- 라이선스는 **SIL Open Font License 1.1**입니다(무료, 상업 사용 가능).
+- **pptx를 여는(발표하는) PC에 설치**되어 있어야 의도한 모양으로 렌더됩니다. 없으면 시스템 대체 폰트로 표시됩니다.
+- 페이퍼로지는 굵기마다 별도 폰트로 설치됩니다. 코드에서는 `bold: true` 대신 `Paperlogy 7 Bold`처럼 굵기가 들어간 이름을 지정합니다.
+- 한국어 윈도우 글꼴 목록에는 `페이퍼로지 7 Bold`처럼 한글 이름으로 보입니다. 같은 폰트입니다.
 
 ### 다운로드
 
-- **G마켓 산스** — 지마켓 공식 배포 페이지: https://corp.gmarket.com/fonts/
-  ("TTF 다운받기 / OTF 다운받기"로 zip 제공 · Light·Medium·Bold 포함)
-- **나눔고딕** — 네이버 나눔글꼴: https://hangeul.naver.com/font
-  · 또는 Google Fonts: https://fonts.google.com/specimen/Nanum+Gothic
-- **Consolas** — Microsoft 전용 폰트라 별도 다운로드가 없습니다. Windows에는 기본 설치돼 있고,
-  macOS는 **Microsoft Office**를 설치하면 함께 들어옵니다. 없으면 다른 고정폭 폰트로 대체됩니다.
+- 공식 배포 페이지: https://freesentation.blog/paperlogyfont
+- GitHub 저장소(`Paperlogy-1.001.zip`): https://github.com/Freesentation/paperlogy
 
 ### 폰트 설치
 
 **macOS**
 
 1. 내려받은 zip의 압축을 풉니다.
-2. `.otf`/`.ttf` 파일을 모두 선택해 더블클릭 → **서체 설치**(서체 관리자). 또는 서체 관리자에서 `+`로 추가.
-3. G마켓 산스는 **Bold** 굵기 파일이 설치됐는지 확인합니다.
+2. `.ttf` 파일을 모두 선택해 더블클릭 → **서체 설치**(서체 관리자). 또는 서체 관리자에서 `+`로 추가.
+3. `3 Light`부터 `8 ExtraBold`까지 여섯 굵기가 설치됐는지 확인합니다.
 
 **Windows**
 
 1. zip 압축을 풉니다.
-2. `.otf`/`.ttf` 파일을 선택 → 우클릭 → **설치**(또는 "모든 사용자용으로 설치").
+2. `.ttf` 파일을 선택 → 우클릭 → **설치**(또는 "모든 사용자용으로 설치").
 
-설치 후 PowerPoint·키노트를 재시작하면 글꼴 목록에 `G마켓 산스 Bold`, `나눔고딕`이 나타납니다.
+설치 후 PowerPoint·키노트를 재시작하면 글꼴 목록에 페이퍼로지가 나타납니다.
 
-> 라이선스 문구는 변경될 수 있으니, 상업적 사용 전에는 각 폰트의 공식 배포처에서 최신 약관을 확인하세요.
+> 라이선스 문구는 변경될 수 있으니, 상업적 사용 전에는 공식 배포처에서 최신 약관을 확인하세요.
 
 ## 설치
 
@@ -231,7 +233,7 @@ node build.js
 | 반전면 배경 | `0047AB` |
 | 반전면 보조(라이트 블루) | `C9DCF5` |
 
-- **제목**: G마켓 산스 Bold · **본문**: 나눔고딕 · **모노(킥커·캡션·수식·URL)**: Consolas
+- **폰트**: 페이퍼로지 한 가족 — **표지** 8 ExtraBold · **제목** 7 Bold · **소제목** 6 SemiBold · **킥커·캡션** 5 Medium · **본문** 4 Regular
 - 액센트는 60-30-10 원칙으로 포인트에만 사용(다색 금지).
 
 전체 규격은 [`references/style.md`](references/style.md), 제작 규칙은 [`SKILL.md`](SKILL.md)에 있습니다.

@@ -28,5 +28,6 @@ pdftoppm -png -r 150 deck.pdf slide                 # poppler → slide-1..9.png
 
 그런 다음 9장을 3×3으로 합치면 됩니다(ImageMagick `montage` 또는 Python Pillow).
 
-> 폰트(G마켓 산스 Bold·나눔고딕)는 [메인 README의 폰트 절](../README.md#폰트)을 참고해 설치하세요.
+> 폰트(페이퍼로지)는 [메인 README의 폰트 절](../README.md#폰트)을 참고해 설치하세요.
+> macOS의 LibreOffice는 `Paperlogy 7 Bold` 같은 굵기별 이름을 찾지 못해 대체 폰트로 그릴 수 있습니다. 실제 모양은 PowerPoint에서 확인합니다.
 > `cairosvg`가 `libcairo`를 못 찾으면, 설치 위치를 `DYLD_FALLBACK_LIBRARY_PATH`(macOS/Homebrew는 `/opt/homebrew/lib`)로 지정해 실행합니다.

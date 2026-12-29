@@ -8,7 +8,13 @@ pres.layout = "LAYOUT_WIDE";
 
 const INK = "111111", ACC = "0047AB", GRAY = "888888", LINE = "DDDDDD", SOFT = "F5F7FA";
 const INV = "C9DCF5";
-const TF = "G마켓 산스 Bold", BF = "나눔고딕", MF = "Consolas";
+// 페이퍼로지 한 가족, 굵기로 위계. 굵기마다 별도 패밀리라 bold: true를 쓰지 않는다
+const DF = "Paperlogy 8 ExtraBold"; // 표지 대제목·간지 큰 번호
+const TF = "Paperlogy 7 Bold";      // 슬라이드 제목·간지 제목·통계 숫자
+const LF = "Paperlogy 6 SemiBold";  // 소제목·카드 제목·표 헤더·수식·결론 문장
+const MF = "Paperlogy 5 Medium";    // 킥커·캡션·푸터·순번·URL
+const BF = "Paperlogy 4 Regular";   // 본문
+const SF = "Paperlogy 3 Light";     // 표지 영문 부제
 const H = 7.5, ML = 0.75, MR = 12.63;
 const FOOTER = "autoencoder — a paper-based review";
 
@@ -34,13 +40,13 @@ function base(s, opts = {}) {
   return s;
 }
 function kicker(s, txt) { s.addText(txt.toLowerCase(), { x: ML, y: 0.55, w: 11.5, h: 0.32, fontFace: MF, fontSize: 11, color: ACC, charSpacing: 3, margin: 0 }); }
-function slideTitle(s, txt, size = 28) { s.addText(txt, { x: ML, y: 0.92, w: 11.9, h: 0.7, fontFace: TF, fontSize: size, bold: true, color: INK, margin: 0 }); }
+function slideTitle(s, txt, size = 28) { s.addText(txt, { x: ML, y: 0.92, w: 11.9, h: 0.7, fontFace: TF, fontSize: size, color: INK, margin: 0 }); }
 function divider(s, y = 1.78) { s.addShape("line", { x: ML, y, w: MR - ML, h: 0, line: { color: LINE, width: 1 } }); }
 function sectionCover(num, titleTxt, subTxt, engTxt) {
   const s = base(pres.addSlide(), { noFooter: true, inverted: true });
-  s.addText(num, { x: ML, y: 1.1, w: 5, h: 2.2, fontFace: TF, fontSize: 120, bold: true, color: "FFFFFF", margin: 0 });
+  s.addText(num, { x: ML, y: 1.1, w: 5, h: 2.2, fontFace: DF, fontSize: 120, color: "FFFFFF", margin: 0 });
   s.addShape("line", { x: ML, y: 3.65, w: 4.2, h: 0, line: { color: "FFFFFF", width: 2 } });
-  s.addText(titleTxt, { x: ML, y: 3.95, w: 11.5, h: 1.0, fontFace: TF, fontSize: 38, bold: true, color: "FFFFFF", margin: 0 });
+  s.addText(titleTxt, { x: ML, y: 3.95, w: 11.5, h: 1.0, fontFace: TF, fontSize: 38, color: "FFFFFF", margin: 0 });
   s.addText(engTxt.toLowerCase(), { x: ML, y: 5.05, w: 11, h: 0.35, fontFace: MF, fontSize: 12, color: INV, charSpacing: 3, margin: 0 });
   s.addText(subTxt, { x: ML, y: 5.55, w: 9.8, h: 0.9, fontFace: BF, fontSize: 14, color: INV, margin: 0 });
   return s;
@@ -49,14 +55,14 @@ function bodyList(s, items, x, y, w, opts = {}) {
   const arr = items.map((t) => ({ text: t, options: { bullet: { code: "2013", indent: 14 }, breakLine: true, paraSpaceAfter: opts.gap == null ? 8 : opts.gap, color: INK, fontSize: opts.size || 13, fontFace: BF } }));
   s.addText(arr, { x, y, w, h: opts.h || 3, margin: 0, valign: "top", align: "left" });
 }
-function label(s, txt, x, y, w, opts = {}) { s.addText(txt, { x, y, w, h: 0.38, fontFace: TF, fontSize: opts.size || 15, bold: true, color: opts.color || INK, margin: 0 }); }
+function label(s, txt, x, y, w, opts = {}) { s.addText(txt, { x, y, w, h: 0.38, fontFace: LF, fontSize: opts.size || 15, color: opts.color || INK, margin: 0 }); }
 function formulaBox(s, txt, y, hBox = 1.0, size = 18) {
   s.addShape("rect", { x: ML, y, w: 11.88, h: hBox, fill: { color: SOFT }, line: { color: LINE, width: 1 } });
-  s.addText(txt, { x: 1.05, y: y + hBox / 2 - 0.25, w: 11.3, h: 0.5, fontFace: MF, fontSize: size, bold: true, color: INK, margin: 0 });
+  s.addText(txt, { x: 1.05, y: y + hBox / 2 - 0.25, w: 11.3, h: 0.5, fontFace: LF, fontSize: size, color: INK, margin: 0 });
 }
 function statCallout(s, stats, x, y) {
   stats.forEach((t) => {
-    s.addText(t[0], { x, y, w: 2.5, h: 0.75, fontFace: TF, fontSize: 32, bold: true, color: ACC, margin: 0 });
+    s.addText(t[0], { x, y, w: 2.5, h: 0.75, fontFace: TF, fontSize: 32, color: ACC, margin: 0 });
     s.addText(t[1], { x: x + 2.55, y: y + 0.18, w: 3.4, h: 0.6, fontFace: BF, fontSize: 11.5, color: INK, margin: 0 });
     y += 1.0;
   });
@@ -66,7 +72,7 @@ function card(s, num, titleTxt, descTxt, x, y, w, h, iconName) {
   s.addShape("rect", { x, y, w, h, fill: { color: SOFT }, line: { color: LINE, width: 1 } });
   s.addText(num, { x: x + 0.18, y: y + 0.14, w: 1, h: 0.28, fontFace: MF, fontSize: 10.5, color: ACC, charSpacing: 2, margin: 0 });
   if (iconName) icon(s, iconName, x + w - 0.52, y + 0.16, 0.32);
-  s.addText(titleTxt, { x: x + 0.18, y: y + 0.44, w: w - 0.36, h: 0.34, fontFace: TF, fontSize: 14, bold: true, color: INK, margin: 0 });
+  s.addText(titleTxt, { x: x + 0.18, y: y + 0.44, w: w - 0.36, h: 0.34, fontFace: LF, fontSize: 14, color: INK, margin: 0 });
   s.addText(descTxt, { x: x + 0.18, y: y + 0.8, w: w - 0.36, h: h - 0.95, fontFace: BF, fontSize: 10.5, color: GRAY, margin: 0, valign: "top" });
 }
 
@@ -74,8 +80,8 @@ function card(s, num, titleTxt, descTxt, x, y, w, h, iconName) {
 {
   const s = base(pres.addSlide(), { noFooter: true, inverted: true });
   s.addText("representation learning · deep learning · review", { x: ML, y: 0.85, w: 11.5, h: 0.35, fontFace: MF, fontSize: 12, color: INV, charSpacing: 3, margin: 0 });
-  s.addText("오토인코더 표현 학습", { x: ML, y: 1.55, w: 12.2, h: 1.7, fontFace: TF, fontSize: 80, bold: true, color: "FFFFFF", margin: 0 });
-  s.addText("Autoencoders for Representation Learning", { x: ML, y: 3.35, w: 11.9, h: 0.9, fontFace: TF, fontSize: 34, bold: true, color: INV, margin: 0 });
+  s.addText("오토인코더 표현 학습", { x: ML, y: 1.55, w: 12.2, h: 1.7, fontFace: DF, fontSize: 80, color: "FFFFFF", margin: 0 });
+  s.addText("Autoencoders for Representation Learning", { x: ML, y: 3.35, w: 11.9, h: 0.9, fontFace: SF, fontSize: 34, color: INV, margin: 0 });
   s.addShape("line", { x: ML, y: 4.55, w: MR - ML, h: 0, line: { color: "FFFFFF", width: 1 } });
   s.addText("압축과 복원으로 데이터의 잠재 구조를 학습하는 신경망 리뷰", { x: ML, y: 4.8, w: 11.5, h: 0.45, fontFace: BF, fontSize: 17, color: "FFFFFF", margin: 0 });
   s.addText("encoder · latent space · reconstruction", { x: ML, y: 5.4, w: 11, h: 0.35, fontFace: MF, fontSize: 10.5, color: INV, charSpacing: 2, margin: 0 });
@@ -96,8 +102,8 @@ function card(s, num, titleTxt, descTxt, x, y, w, h, iconName) {
   ];
   let y = 2.18;
   toc.forEach(([n, t, d, p]) => {
-    s.addText(n, { x: ML, y, w: 0.9, h: 0.5, fontFace: TF, fontSize: 24, bold: true, color: ACC, margin: 0 });
-    s.addText(t, { x: ML + 1.0, y: y + 0.02, w: 5.0, h: 0.45, fontFace: TF, fontSize: 17, bold: true, color: INK, margin: 0 });
+    s.addText(n, { x: ML, y, w: 0.9, h: 0.5, fontFace: TF, fontSize: 24, color: ACC, margin: 0 });
+    s.addText(t, { x: ML + 1.0, y: y + 0.02, w: 5.0, h: 0.45, fontFace: LF, fontSize: 17, color: INK, margin: 0 });
     s.addText(d, { x: ML + 1.0, y: y + 0.47, w: 7.5, h: 0.35, fontFace: BF, fontSize: 12, color: GRAY, margin: 0 });
     s.addText("slide " + p, { x: 10.6, y: y + 0.05, w: 2.0, h: 0.4, fontFace: MF, fontSize: 9.5, color: GRAY, align: "right", margin: 0 });
     s.addShape("line", { x: ML, y: y + 0.84, w: MR - ML, h: 0, line: { color: LINE, width: 0.75 } });
@@ -149,8 +155,8 @@ sectionCover("01", "기초 개념", "인코더가 입력을 잠재 벡터로 압
   kicker(s, "model comparison");
   slideTitle(s, "모델 비교 — AE · DAE · VAE · MAE");
   divider(s);
-  const h = (t) => ({ text: t, options: { fill: { color: SOFT }, bold: true, fontFace: TF, color: INK } });
-  const c0 = (t) => ({ text: t, options: { bold: true, color: ACC, fontFace: TF } });
+  const h = (t) => ({ text: t, options: { fill: { color: SOFT }, fontFace: LF, color: INK } });
+  const c0 = (t) => ({ text: t, options: { color: ACC, fontFace: LF } });
   const c = (t) => ({ text: t, options: {} });
   const rows = [
     [h("모델"), h("입력"), h("목표"), h("대표 용도")],
@@ -160,7 +166,7 @@ sectionCover("01", "기초 개념", "인코더가 입력을 잠재 벡터로 압
     [c0("MAE"), c("마스킹된 패치"), c("가려진 부분 복원"), c("비전 사전학습")],
   ];
   s.addTable(rows, { x: ML, y: 2.15, w: 11.88, colW: [2.4, 3.0, 3.68, 2.8], border: { type: "solid", color: LINE, pt: 0.75 }, fontFace: BF, fontSize: 12.5, color: INK, valign: "middle", rowH: 0.62, align: "left" });
-  s.addText("입력과 목표를 어떻게 설계하는가가 모델의 쓰임을 가른다.", { x: ML, y: 5.95, w: 11.88, h: 0.4, fontFace: BF, fontSize: 13, bold: true, color: INK, margin: 0 });
+  s.addText("입력과 목표를 어떻게 설계하는가가 모델의 쓰임을 가른다.", { x: ML, y: 5.95, w: 11.88, h: 0.4, fontFace: LF, fontSize: 13, color: INK, margin: 0 });
 }
 
 /* 7. 통계 콜아웃 + 인포그래픽 막대 */
@@ -200,9 +206,9 @@ sectionCover("01", "기초 개념", "인코더가 입력을 잠재 벡터로 압
   ];
   let y = 2.3;
   tl.forEach(([yr, nm, de, ut, uu]) => {
-    s.addText(yr, { x: ML, y, w: 1.1, h: 0.4, fontFace: MF, fontSize: 15, bold: true, color: ACC, margin: 0 });
+    s.addText(yr, { x: ML, y, w: 1.1, h: 0.4, fontFace: LF, fontSize: 15, color: ACC, margin: 0 });
     s.addShape("line", { x: ML + 1.25, y: y - 0.05, w: 0, h: 0.55, line: { color: LINE, width: 1 } });
-    s.addText(nm, { x: ML + 1.5, y, w: 4.3, h: 0.4, fontFace: TF, fontSize: 14, bold: true, color: INK, margin: 0 });
+    s.addText(nm, { x: ML + 1.5, y, w: 4.3, h: 0.4, fontFace: LF, fontSize: 14, color: INK, margin: 0 });
     s.addText(de, { x: ML + 5.7, y: y + 0.03, w: 3.2, h: 0.4, fontFace: BF, fontSize: 11.5, color: GRAY, margin: 0 });
     s.addText(ut, { x: 9.0, y: y + 0.05, w: 3.63, h: 0.4, fontFace: MF, fontSize: 8.5, color: ACC, align: "right", margin: 0, hyperlink: { url: uu, tooltip: "원문 열기" } });
     s.addShape("line", { x: ML, y: y + 0.62, w: MR - ML, h: 0, line: { color: LINE, width: 0.75 } });
